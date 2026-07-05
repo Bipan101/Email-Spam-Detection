@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EmailSpamClassifier</title>
+    <style>
+        body { text-align: center; font-family: Arial, sans-serif; }
+        button { background-color: blue; color: white; padding: 10px; border: none; cursor: pointer; }
+        a { text-decoration: none; color: white; }
+        .result-box { margin-top: 15px; padding: 10px; display: inline-block; border-radius: 5px; }
+        .spam { background-color: #ffe6e6; color: red; border: 1px solid red; }
+        .ham { background-color: #e6ffe6; color: green; border: 1px solid green; }
+    </style>
+</head>
+<body>
+    <h1>Email Spam Classifier</h1>
+
+    <form method="post" action="/predict">
+        <textarea name="content" placeholder="Enter your Email Body" rows="15" cols="35">{{ email }}</textarea>
+        <div>
+            <button type="submit">Predict</button>
+            <button type="button"><a href="/">Reset</a></button>
+        </div>
+    </form>
+
+    {% if prediction %}
+        <div class="result-box {% if prediction == 'Spam' %}spam{% else %}ham{% endif %}">
+            <h2>Result: {{ prediction }}</h2>
+            <p><strong>Confidence Level:</strong> {{ confidence }}</p>
+        </div>
+    {% endif %}
+
+</body>
+</html>
